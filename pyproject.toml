@@ -1,0 +1,31 @@
+[project]
+name = "escala-motoristas"
+version = "0.1.0"
+description = "Gera escalas de motoristas que cobrem todas as viagens e respeitam jornada, descanso e folgas"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Wenderson Oscar" }]
+dependencies = [
+    "ortools>=9.11",
+]
+
+[project.scripts]
+escala-motoristas = "escala_motoristas.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # quem cuida da largura é o formatador
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
