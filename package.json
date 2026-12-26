@@ -1,0 +1,12 @@
+{
+  "name": "escala-5x2",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Monta escalas de trabalho 5x2 para qualquer equipe e confere cada regra da lei",
+  "license": "MIT",
+  "scripts": {
+    "start": "npm run montar && uv run --no-dev escala",
+    "montar": "npm --prefix web install --no-audit --no-fund && npm --prefix web run build",
+    "dev": "npm --prefix web run dev"
+  }
+}

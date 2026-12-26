@@ -1,0 +1,11 @@
+services:
+  escala:
+    build: .
+    ports:
+      - "127.0.0.1:5252:5252" # só este computador; tire o 127.0.0.1 para abrir na rede
+    volumes:
+      - dados:/dados # contas e escalas
+    restart: unless-stopped
+
+volumes:
+  dados:

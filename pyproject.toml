@@ -1,24 +1,30 @@
 [project]
-name = "escala-motoristas"
-version = "0.1.0"
-description = "Gera escalas de motoristas que cobrem todas as viagens e respeitam jornada, descanso e folgas"
+name = "escala-5x2"
+version = "1.0.0"
+description = "Monta escalas de trabalho 5x2 para qualquer equipe e confere cada regra da lei"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Wenderson Oscar" }]
 dependencies = [
+    "fastapi>=0.115",
     "ortools>=9.11",
+    "uvicorn>=0.32",
 ]
 
 [project.scripts]
-escala-motoristas = "escala_motoristas.cli:main"
+escala = "escala.servidor:main"
+escala-senha = "escala.contas:senha_no_terminal"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = ["httpx>=0.27", "pytest>=8", "pytest-xdist>=3.6", "ruff>=0.8"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/escala"]
 
 [tool.ruff]
 line-length = 120
@@ -29,3 +35,5 @@ ignore = ["E501"]  # quem cuida da largura é o formatador
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-n 5 --dist worksteal"
